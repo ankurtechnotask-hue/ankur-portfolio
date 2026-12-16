@@ -15,7 +15,7 @@
     const set = sw < i.w ? `srcset="images/${small(i.file)} ${sw}w, images/${i.file} ${i.w}w" sizes="${sizes}"` : "";
     return `<img src="images/${i.file}" ${set} width="${i.w}" height="${i.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   };
-  const who = (base, under) => `<div class="who" data-under="images/hero/${under}.webp"><img src="images/hero/${base}.webp" width="1400" height="1360" alt="Portrait of ${esc(S.name)}"><canvas aria-hidden="true"></canvas></div>`;
+  const who = (base, under) => `<div class="who" data-under="images/hero/${under}.webp"><img src="images/hero/${base}.webp" width="1400" height="1750" alt="Portrait of ${esc(S.name)}"><canvas aria-hidden="true"></canvas></div>`;
   const px = (color) => `<canvas class="px" data-color="${color}" aria-hidden="true"></canvas>`;
 
   // Splits images into full-width rows without cropping them.
@@ -53,7 +53,7 @@
     <h2 class="rise">${t(S.contact.title)}</h2>
     <div class="ask"><p>${t(S.contact.text)}</p><p class="mail"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p></div>
     <ul class="foot-links">${[...menu, ...S.links.filter((l) => l.url).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)].map((l) => `<li>${l}</li>`).join("")}</ul>
-    ${who("print", "portrait")}`;
+    ${who("ankur-print", "ankur")}`;
 
   const main = $("#main");
   const NIGHT = "#1b0817", PEACH = "#ffe9dc", GOLD = "#ffc02e", ORANGE = "#ff6a3d";
@@ -74,7 +74,7 @@
         <p class="say">${t(H.statement)}</p>
         <p class="info">${t(H.intro)}</p>
         <a class="btn go" href="#work">See my work</a>
-        ${who("portrait", "print")}
+        ${who("ankur", "ankur-print")}
         <p class="hint">${t(H.hint)}</p>
         ${px(NIGHT)}
       </section>
@@ -147,7 +147,7 @@
   if (page === "about") {
     const A = S.about;
     main.innerHTML = `
-      <section class="a-hero" data-intro><h1>${t(A.title)}</h1>${who("portrait", "print")}${px(PEACH)}</section>
+      <section class="a-hero" data-intro><h1>${t(A.title)}</h1>${who("ankur", "ankur-print")}${px(PEACH)}</section>
       <section class="bio">${A.bio.map((b) => `<p>${t(b)}</p>`).join("")}</section>
       <section class="path dark"><h2 class="rise">${t(A.experienceTitle)}</h2>
         <div class="line-wrap"><div class="line"><i></i><b></b></div>
@@ -205,7 +205,7 @@
     area.addEventListener("pointerup", (e) => e.pointerType !== "mouse" && stop());
     addEventListener("blur", stop);
     // One slow pass across the face, so touch users see that something is there.
-    const pass = () => { for (let i = 0; i < 70; i++) { const k = i / 69; add(W * (.26 + .46 * k), H * (.34 + .2 * Math.sin(k * 8)), 1.1, i * 22); } start(); };
+    const pass = () => { for (let i = 0; i < 70; i++) { const k = i / 69; add(W * (.3 + .42 * k), H * (.23 + .13 * Math.sin(k * 8)), 1.1, i * 22); } start(); };
     new ResizeObserver(() => { size(); if (ready && running) return; }).observe(el);
     print.onload = () => {
       ready = true; size();
