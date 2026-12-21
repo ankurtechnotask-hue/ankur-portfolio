@@ -73,6 +73,14 @@ window.SITE = {
         alt: "Technotask logistics page on a laptop, with the full page beside it",
         view: { label: "See the full page", images: [
           { file: "ui/technotask-page.jpg", w: 1440, h: 7696, alt: "The full Technotask logistics page" }
+        ] } },
+      // hover: a second state of the same screen, as in the Figma prototype. note: a line under the screen.
+      { file: "ui/03.jpg", w: 2400, h: 1500, title: "Technotask home page", text: "The home page for Technotask's AI and human customer experience services, designed in Figma with a working prototype.",
+        alt: "Technotask home page on a desktop monitor, a laptop and a tablet",
+        view: { label: "See the prototype and full page", images: [
+          { file: "ui/technotask-hero.jpg", hover: "ui/technotask-hero-hover.jpg", w: 1440, h: 810, alt: "Technotask home page, first screen",
+            note: "Prototype: hover over the first screen, or tap it, to see the cards open up." },
+          { file: "ui/technotask-home.jpg", w: 1440, h: 5123, alt: "The full Technotask home page" }
         ] } }
     ],
     ui: [

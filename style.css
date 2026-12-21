@@ -161,6 +161,14 @@ html:has(.viewer[open]) { overflow: hidden; }
 .v-scroll:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .v-scroll img { display: block; width: 100%; max-width: 1200px; height: auto; border-radius: 6px; }
 .v-scroll img.tall { max-width: 390px; }
+.v-proto { width: 100%; max-width: 1200px; margin: 0; }
+.v-proto figcaption { margin-top: 10px; font-size: .95rem; opacity: .85; }
+.v-swap { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.v-swap:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.v-swap img + img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.v-swap[aria-pressed="true"] img + img { opacity: 1; }
+@media (hover: hover) { .v-swap:hover img + img { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .v-swap img + img { transition: none; } }
 @media (max-width: 500px) {
   .v-bar { padding: 10px var(--pad); gap: 10px; }
   .v-bar strong { font-size: 1rem; }

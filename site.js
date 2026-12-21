@@ -194,7 +194,11 @@
     $$(".see").forEach((b) => b.addEventListener("click", () => {
       const w = S.home.uiWork[b.dataset.work];
       $("strong", box).textContent = w.title;
-      scroller.innerHTML = w.view.images.map((i) => `<img src="images/${i.file}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" class="${i.w < i.h && i.h / i.w < 3 ? "tall" : ""}">`).join("");
+      const img = (i) => `<img src="images/${i.file}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" class="${i.w < i.h && i.h / i.w < 3 ? "tall" : ""}">`;
+      scroller.innerHTML = w.view.images.map((i) => i.hover
+        ? `<figure class="v-proto"><button type="button" class="v-swap" aria-pressed="false" aria-label="${esc(i.alt)}: show the hover state">${img(i)}<img src="images/${i.hover}" width="${i.w}" height="${i.h}" alt=""></button>${i.note ? `<figcaption>${esc(i.note)}</figcaption>` : ""}</figure>`
+        : img(i)).join("");
+      $$(".v-swap", scroller).forEach((s) => s.addEventListener("click", () => s.setAttribute("aria-pressed", s.getAttribute("aria-pressed") === "true" ? "false" : "true")));
       scroller.scrollTop = 0;
       box.showModal();
       scroller.focus();
