@@ -104,8 +104,8 @@
           <div class="ui">${H.ui.map((u, i) => ph(u, u, ["#c9b8f3", "#ffc6dd", "#a9e3cf"][i % 3], "Coming soon")).join("")}</div></div>
         <div><div class="slot-head"><h2 class="rise">${t(H.videoTitle)}</h2><p>${t(H.videoText)}</p></div>
           <div class="films">${H.films.map((v) => clip(v, "(min-width:900px) 46vw, 100vw")).join("")}</div>
-          <div class="reels-head"><h3>${t(H.reelsTitle)}</h3><span><button type="button" class="nudge" data-dir="-1" aria-label="Earlier reels">&larr;</button><button type="button" class="nudge" data-dir="1" aria-label="More reels">&rarr;</button></span></div>
-          <div class="reels" tabindex="0" role="region" aria-label="${esc(H.reelsTitle)}">${H.reels.map((v) => clip(v)).join("")}</div></div>
+          ${H.rows.map((r) => `<div class="vrow"><div class="reels-head"><h3>${t(r.title)}</h3><span><button type="button" class="nudge" data-dir="-1" aria-label="Earlier ${esc(r.title)}">&larr;</button><button type="button" class="nudge" data-dir="1" aria-label="More ${esc(r.title)}">&rarr;</button></span></div>
+          <div class="reels" tabindex="0" role="region" aria-label="${esc(r.title)}">${r.items.map((v) => clip(v)).join("")}</div></div>`).join("")}</div>
       </section>
       <section class="more"><h2 class="rise">${t(H.moreTitle)}</h2>
         <div class="more-list">${rest.map((p) => `<a class="more-item" href="project.html?p=${p.slug}">
@@ -173,13 +173,12 @@
     b.addEventListener("click", () => { v.controls = true; f.classList.add("on"); v.play(); v.focus(); });
     v.addEventListener("play", () => $$("video").forEach((o) => o !== v && o.pause()));
   });
-  const reels = $(".reels");
-  if (reels) {
-    const fit = () => { $(".reels-head span").hidden = reels.scrollWidth <= reels.clientWidth + 2; };
+  $$(".vrow").forEach((row) => {
+    const r = $(".reels", row), fit = () => { $(".reels-head span", row).hidden = r.scrollWidth <= r.clientWidth + 2; };
     fit(); addEventListener("resize", fit);
-  }
+  });
   $$(".nudge").forEach((b) => b.addEventListener("click", () => {
-    const r = $(".reels"); r.scrollBy({ left: b.dataset.dir * r.clientWidth * .8, behavior: calm ? "auto" : "smooth" });
+    const r = $(".reels", b.closest(".vrow")); r.scrollBy({ left: b.dataset.dir * r.clientWidth * .8, behavior: calm ? "auto" : "smooth" });
   }));
 
   /* ---------- photo: moving over it opens the print underneath ---------- */

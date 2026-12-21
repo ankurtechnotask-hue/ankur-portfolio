@@ -65,14 +65,28 @@ window.SITE = {
       "Dashboard"
     ],
     videoTitle: "Video and motion",
-    videoText: "Product films, explainers and reels for social media, with motion graphics, moving type and AI-assisted footage. Made in Premiere Pro and After Effects.",
+    videoText: "Ads, product films and reels for social media, with motion graphics, moving type and AI-assisted footage. Made in Premiere Pro and After Effects.",
     // name: the files in the videos folder (name.mp4 and the still name.jpg). wide: true for 16:9 films.
     films: [
       { name: "convoze-film", w: 1280, h: 720, title: "Convoze product film", text: "The launch film for speech analytics software, built from screens of the product and moving type." },
-      { name: "justtawk-explainer", w: 1280, h: 720, title: "JustTawk explainer", text: "How a cloud call centre works, told in under two minutes with subtitles." }
+      { name: "justtawk-explainer", w: 1280, h: 720, title: "JustTawk explainer", text: "How a cloud call centre works, told in under two minutes with subtitles." },
+      { name: "xeny-gitex", w: 1280, h: 720, title: "XENY at GITEX Dubai", text: "A booth film for an AI voice agent that talks to visitors in English and Arabic." }
     ],
-    reelsTitle: "Reels",
-    reels: [
+    // Rows of vertical videos, each scrolls sideways.
+    rows: [
+      { title: "Ads", items: [
+        { name: "justtawk-ac", w: 720, h: 1280, title: "The AC breaks down", text: "JustTawk ad: real agents answer after hours" },
+        { name: "justtawk-pipe", w: 720, h: 1280, title: "2:47 AM", text: "JustTawk ad: a missed call is a missed job" },
+        { name: "justtawk-snow", w: 720, h: 1280, title: "A 5°F night", text: "JustTawk ad: the heater breaks in the snow" },
+        { name: "justtawk-friday", w: 720, h: 1280, title: "Friday, 7:30 PM", text: "JustTawk ad: the phone is still ringing" },
+        { name: "justtawk-247", w: 720, h: 1280, title: "Never miss a call", text: "JustTawk ad: 24/7 call answering" },
+        { name: "justtawk-uae", w: 720, h: 1280, title: "AED 7,000 or AED 1,499", text: "JustTawk ad for the UAE" },
+        { name: "justtawk-myth", w: 720, h: 1280, title: "The myth", text: "JustTawk ad for GITEX Dubai" },
+        { name: "justtawk-eid", w: 720, h: 1280, title: "Eid Al Etihad", text: "JustTawk film for UAE National Day" },
+        { name: "technotask-handover", w: 720, h: 1280, title: "Human + AI", text: "Technotask: AI passes the call to a person" },
+        { name: "technotask-agents", w: 720, h: 1280, title: "12 agents, half their day", text: "Technotask: AI takes the repeat calls" }
+      ] },
+      { title: "Reels", items: [
       { name: "convoze-reel", w: 720, h: 1280, title: "Convoze launch reel", text: "Presenting Convoze" },
       { name: "justtawk-1499", w: 720, h: 1280, title: "JustTawk, 1499 a month", text: "Price and features in 30 seconds" },
       { name: "jashn-invite", w: 720, h: 1280, title: "Jashn invitation", text: "Animated invite for the company celebration" },
@@ -80,6 +94,7 @@ window.SITE = {
       { name: "customer-story", w: 720, h: 1200, title: "A customer's story", text: "Customer service, told by a customer" },
       { name: "justtawk-web", w: 720, h: 1280, title: "JustTawk web promo", text: "The website in motion" },
       { name: "justtawk-demo", w: 720, h: 1280, title: "JustTawk free demo", text: "Kinetic type for a demo offer" }
+      ] }
     ],
     moreTitle: "More projects",
     singlesTitle: "Single pieces",
