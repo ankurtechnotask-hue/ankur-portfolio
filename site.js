@@ -101,7 +101,7 @@
       </section>
       <section class="slots">
         <div><div class="slot-head"><h2 class="rise">${t(H.uiTitle)}</h2><p>${t(H.uiText)}</p></div>
-          <div class="ui">${H.ui.map((u, i) => ph(u, u, ["#c9b8f3", "#ffc6dd", "#a9e3cf"][i % 3], "Coming soon")).join("")}</div></div>
+          ${H.uiWork.map((w) => `<figure class="ui-work">${pic(w, "(min-width:1400px) 1300px, 94vw", `${w.title} on a laptop, a tablet and a phone`)}<figcaption><strong>${t(w.title)}</strong> ${t(w.text)}</figcaption></figure>`).join("")}<div class="ui">${H.ui.map((u, i) => ph(u, u, ["#c9b8f3", "#ffc6dd", "#a9e3cf"][i % 3], "Coming soon")).join("")}</div></div>
         <div><div class="slot-head"><h2 class="rise">${t(H.videoTitle)}</h2><p>${t(H.videoText)}</p></div>
           <div class="films">${H.films.map((v) => clip(v, "(min-width:900px) 46vw, 100vw")).join("")}</div>
           ${H.rows.map((r) => `<div class="vrow"><div class="reels-head"><h3>${t(r.title)}</h3><span><button type="button" class="nudge" data-dir="-1" aria-label="Earlier ${esc(r.title)}">&larr;</button><button type="button" class="nudge" data-dir="1" aria-label="More ${esc(r.title)}">&rarr;</button></span></div>

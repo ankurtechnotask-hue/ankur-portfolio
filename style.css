@@ -122,7 +122,7 @@ mark { background: #fff3a6; color: #3a1230; padding: 0 .2em; }
 /* Slots for UI/UX and video */
 .slots { padding: calc(var(--gap) * .9) var(--pad); display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 .slot-head { display: grid; gap: 16px; margin-bottom: clamp(28px, 4vw, 60px); }
-.ui { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.ui { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .films { display: grid; gap: 40px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .clip .screen { position: relative; background: #000; overflow: hidden; }
 .clip video { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -142,6 +142,10 @@ mark { background: #fff3a6; color: #3a1230; padding: 0 .2em; }
 .reels:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
 .ph { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px; color: var(--plum); min-height: 0; }
 .ui .ph { aspect-ratio: 4 / 3.6; }
+.ui-work { margin-bottom: 40px; }
+.ui-work img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ui-work figcaption { font-size: 1rem; line-height: 1.35; margin-top: 12px; max-width: 70ch; }
+.ui-work strong { display: block; font-size: 1.1875rem; }
 .ph svg { flex: 1; min-height: 0; width: 100%; fill: none; stroke: currentColor; stroke-width: 3; }
 .ph p { font-weight: 600; line-height: 1.25; }
 .ph small { font-weight: 400; font-size: 1rem; display: block; }

@@ -59,10 +59,12 @@ window.SITE = {
     ],
     workTitle: "Selected work",
     uiTitle: "UI and UX design",
-    uiText: "App and web screens, designed in Figma. Case studies are coming soon.",
+    uiText: "App and web screens, designed in Figma. More case studies are coming soon.",
+    uiWork: [
+      { file: "ui/01.jpg", w: 2400, h: 1500, title: "JustTawk UAE website", text: "The home page for JustTawk's launch in the UAE, designed in Figma for laptop, tablet and phone." }
+    ],
     ui: [
       "Mobile app",
-      "Website",
       "Dashboard"
     ],
     videoTitle: "Video and motion",
