@@ -16,6 +16,10 @@
     return `<img src="images/${i.file}" ${set} width="${i.w}" height="${i.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   };
   const who = (base, under) => `<div class="who" data-under="images/hero/${under}.webp"><img src="images/hero/${base}.webp" width="1400" height="1750" alt="Portrait of ${esc(S.name)}"><canvas aria-hidden="true"></canvas></div>`;
+  // A video that loads only when someone presses play.
+  const clip = (v) => `<figure class="clip"><div class="screen" style="aspect-ratio:${v.w}/${v.h}"><video preload="none" playsinline poster="videos/${v.name}.jpg" width="${v.w}" height="${v.h}"><source src="videos/${v.name}.mp4" type="video/mp4"></video>
+    <button type="button" class="play" aria-label="Play ${esc(v.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <figcaption><strong>${t(v.title)}</strong> ${t(v.text)}</figcaption></figure>`;
   const px = (color) => `<canvas class="px" data-color="${color}" aria-hidden="true"></canvas>`;
 
   // Splits images into full-width rows without cropping them.
@@ -99,7 +103,9 @@
         <div><div class="slot-head"><h2 class="rise">${t(H.uiTitle)}</h2><p>${t(H.uiText)}</p></div>
           <div class="ui">${H.ui.map((u, i) => ph(u, u, ["#c9b8f3", "#ffc6dd", "#a9e3cf"][i % 3], "Coming soon")).join("")}</div></div>
         <div><div class="slot-head"><h2 class="rise">${t(H.videoTitle)}</h2><p>${t(H.videoText)}</p></div>
-          <div class="vid">${H.video.map((u, i) => ph("video", u, [GOLD, ORANGE, "#c9b8f3"][i % 3], "Coming soon")).join("")}</div></div>
+          <div class="films">${H.films.map((v) => clip(v, "(min-width:900px) 46vw, 100vw")).join("")}</div>
+          <div class="reels-head"><h3>${t(H.reelsTitle)}</h3><span><button type="button" class="nudge" data-dir="-1" aria-label="Earlier reels">&larr;</button><button type="button" class="nudge" data-dir="1" aria-label="More reels">&rarr;</button></span></div>
+          <div class="reels" tabindex="0" role="region" aria-label="${esc(H.reelsTitle)}">${H.reels.map((v) => clip(v)).join("")}</div></div>
       </section>
       <section class="more"><h2 class="rise">${t(H.moreTitle)}</h2>
         <div class="more-list">${rest.map((p) => `<a class="more-item" href="project.html?p=${p.slug}">
@@ -160,6 +166,21 @@
   }
   fillGalleries();
   [wide, mid].forEach((m) => m.addEventListener("change", fillGalleries));
+
+  /* ---------- videos ---------- */
+  $$(".clip").forEach((f) => {
+    const v = $("video", f), b = $(".play", f);
+    b.addEventListener("click", () => { v.controls = true; f.classList.add("on"); v.play(); v.focus(); });
+    v.addEventListener("play", () => $$("video").forEach((o) => o !== v && o.pause()));
+  });
+  const reels = $(".reels");
+  if (reels) {
+    const fit = () => { $(".reels-head span").hidden = reels.scrollWidth <= reels.clientWidth + 2; };
+    fit(); addEventListener("resize", fit);
+  }
+  $$(".nudge").forEach((b) => b.addEventListener("click", () => {
+    const r = $(".reels"); r.scrollBy({ left: b.dataset.dir * r.clientWidth * .8, behavior: calm ? "auto" : "smooth" });
+  }));
 
   /* ---------- photo: moving over it opens the print underneath ---------- */
   function photo(el) {

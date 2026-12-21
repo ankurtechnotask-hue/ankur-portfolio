@@ -65,11 +65,21 @@ window.SITE = {
       "Dashboard"
     ],
     videoTitle: "Video and motion",
-    videoText: "Motion graphics, moving type and AI-assisted video, made in Premiere Pro and After Effects. Films are coming soon.",
-    video: [
-      "Showreel",
-      "Reel",
-      "Reel"
+    videoText: "Product films, explainers and reels for social media, with motion graphics, moving type and AI-assisted footage. Made in Premiere Pro and After Effects.",
+    // name: the files in the videos folder (name.mp4 and the still name.jpg). wide: true for 16:9 films.
+    films: [
+      { name: "convoze-film", w: 1280, h: 720, title: "Convoze product film", text: "The launch film for speech analytics software, built from screens of the product and moving type." },
+      { name: "justtawk-explainer", w: 1280, h: 720, title: "JustTawk explainer", text: "How a cloud call centre works, told in under two minutes with subtitles." }
+    ],
+    reelsTitle: "Reels",
+    reels: [
+      { name: "convoze-reel", w: 720, h: 1280, title: "Convoze launch reel", text: "Presenting Convoze" },
+      { name: "justtawk-1499", w: 720, h: 1280, title: "JustTawk, 1499 a month", text: "Price and features in 30 seconds" },
+      { name: "jashn-invite", w: 720, h: 1280, title: "Jashn invitation", text: "Animated invite for the company celebration" },
+      { name: "christmas", w: 720, h: 1302, title: "Christmas reel", text: "Technotask's Christmas story" },
+      { name: "customer-story", w: 720, h: 1200, title: "A customer's story", text: "Customer service, told by a customer" },
+      { name: "justtawk-web", w: 720, h: 1280, title: "JustTawk web promo", text: "The website in motion" },
+      { name: "justtawk-demo", w: 720, h: 1280, title: "JustTawk free demo", text: "Kinetic type for a demo offer" }
     ],
     moreTitle: "More projects",
     singlesTitle: "Single pieces",

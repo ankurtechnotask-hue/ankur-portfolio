@@ -120,12 +120,26 @@ mark { background: #fff3a6; color: #3a1230; padding: 0 .2em; }
 .motion .job .side { translate: 0 calc((1 - var(--v, 1)) * 90px); }
 
 /* Slots for UI/UX and video */
-.slots { padding: calc(var(--gap) * .9) var(--pad); display: grid; gap: var(--gap); }
+.slots { padding: calc(var(--gap) * .9) var(--pad); display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 .slot-head { display: grid; gap: 16px; margin-bottom: clamp(28px, 4vw, 60px); }
 .ui { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-.vid { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
-.vid > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-.vid > * + * { aspect-ratio: 9 / 16; }
+.films { display: grid; gap: 40px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.clip .screen { position: relative; background: #000; overflow: hidden; }
+.clip video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.clip figcaption { font-size: 1rem; line-height: 1.35; margin-top: 12px; }
+.clip strong { display: block; font-size: 1.1875rem; }
+.play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: linear-gradient(transparent 55%, #0006); cursor: pointer; display: grid; place-items: center; }
+.play svg { width: clamp(56px, 7vw, 84px); padding: 18px; border-radius: 50%; background: var(--gold); fill: var(--plum); transition: transform .3s var(--slow); }
+.play:hover svg, .play:focus-visible svg { transform: scale(1.12); }
+.play:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
+.clip.on .play { display: none; }
+.reels-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: clamp(56px, 6vw, 96px) 0 20px; }
+.nudge { width: 52px; height: 52px; margin-left: 10px; border: 2px solid var(--plum); border-radius: 50%; background: none; color: var(--plum); font: inherit; font-size: 1.375rem; cursor: pointer; }
+.nudge:hover { background: var(--plum); color: var(--peach); }
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: min(64vw, 270px); gap: 20px; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 16px; scroll-padding: 0 var(--pad); scrollbar-color: var(--plum) transparent; }
+.reels .clip { scroll-snap-align: start; }
+.reels .screen { aspect-ratio: 9 / 16 !important; }
+.reels:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
 .ph { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px; color: var(--plum); min-height: 0; }
 .ui .ph { aspect-ratio: 4 / 3.6; }
 .ph svg { flex: 1; min-height: 0; width: 100%; fill: none; stroke: currentColor; stroke-width: 3; }
@@ -134,8 +148,6 @@ mark { background: #fff3a6; color: #3a1230; padding: 0 .2em; }
 @media (min-width: 800px) {
   .slot-head { grid-template-columns: 1.5fr 1fr; align-items: end; }
   .slot-head p { justify-self: end; max-width: 40ch; }
-  .vid { grid-template-columns: 256fr 81fr 81fr; }
-  .vid > :first-child { grid-column: auto; }
 }
 
 /* More projects and single pieces */

@@ -12,6 +12,7 @@ Then open http://localhost:3000
 
 - **Text:** all of it is in `content.js`.
 - **Images:** see `images/README.md`.
+- **Videos:** in the `videos` folder. Each video has a `.mp4` and a still image (`.jpg`) with the same name, and is listed under `films` or `reels` in `content.js`. Keep each video under about 25 MB: GitHub refuses files over 100 MB.
 - **Colours and sizes:** the top of `style.css`.
 - **Effects:** `site.js` (the photo, the phone-to-wall scroll, the blocks between sections, the line through the work).
 
