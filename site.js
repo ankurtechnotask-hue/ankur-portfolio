@@ -101,7 +101,7 @@
       </section>
       <section class="slots">
         <div><div class="slot-head"><h2 class="rise">${t(H.uiTitle)}</h2><p>${t(H.uiText)}</p></div>
-          ${H.uiWork.map((w) => `<figure class="ui-work">${pic(w, "(min-width:1400px) 1300px, 94vw", `${w.title} on a laptop, a tablet and a phone`)}<figcaption><strong>${t(w.title)}</strong> ${t(w.text)}</figcaption></figure>`).join("")}<div class="ui">${H.ui.map((u, i) => ph(u, u, ["#c9b8f3", "#ffc6dd", "#a9e3cf"][i % 3], "Coming soon")).join("")}</div></div>
+          <div class="ui-works">${H.uiWork.map((w, i) => `<figure class="ui-work">${pic(w, "(min-width:1000px) 46vw, 94vw", w.alt)}<figcaption><strong>${t(w.title)}</strong> ${t(w.text)}${w.view ? `<button type="button" class="see" data-work="${i}">${t(w.view.label)} <span aria-hidden="true">&rarr;</span></button>` : ""}</figcaption></figure>`).join("")}</div><div class="ui">${H.ui.map((u, i) => ph(u, u, ["#c9b8f3", "#ffc6dd", "#a9e3cf"][i % 3], "Coming soon")).join("")}</div></div>
         <div><div class="slot-head"><h2 class="rise">${t(H.videoTitle)}</h2><p>${t(H.videoText)}</p></div>
           <div class="films">${H.films.map((v) => clip(v, "(min-width:900px) 46vw, 100vw")).join("")}</div>
           ${H.rows.map((r) => `<div class="vrow"><div class="reels-head"><h3>${t(r.title)}</h3><span><button type="button" class="nudge" data-dir="-1" aria-label="Earlier ${esc(r.title)}">&larr;</button><button type="button" class="nudge" data-dir="1" aria-label="More ${esc(r.title)}">&rarr;</button></span></div>
@@ -166,6 +166,40 @@
   }
   fillGalleries();
   [wide, mid].forEach((m) => m.addEventListener("change", fillGalleries));
+
+  /* ---------- screens viewer: the full page, scrolled like a prototype ---------- */
+  if ($(".see")) {
+    const box = document.createElement("dialog");
+    box.className = "viewer";
+    box.innerHTML = `<div class="v-bar"><strong></strong><span>${calm ? "" : '<button type="button" class="v-play">Play</button>'}<button type="button" class="v-close">Close</button></span></div><div class="v-scroll" tabindex="0"></div>`;
+    document.body.append(box);
+    const scroller = $(".v-scroll", box), play = $(".v-play", box);
+    let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; if (play) play.textContent = "Play"; };
+    const step = (now) => {
+      if (last) scroller.scrollTop += (now - last) * .18;
+      last = now;
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1) return stop();
+      run = requestAnimationFrame(step);
+    };
+    if (play) play.addEventListener("click", () => {
+      if (run) return stop();
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1) scroller.scrollTop = 0;
+      play.textContent = "Pause"; last = 0; run = requestAnimationFrame(step);
+    });
+    ["wheel", "touchstart", "keydown"].forEach((e) => scroller.addEventListener(e, stop, { passive: true }));
+    $(".v-close", box).addEventListener("click", () => box.close());
+    box.addEventListener("close", stop);
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    $$(".see").forEach((b) => b.addEventListener("click", () => {
+      const w = S.home.uiWork[b.dataset.work];
+      $("strong", box).textContent = w.title;
+      scroller.innerHTML = w.view.images.map((i) => `<img src="images/${i.file}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" class="${i.w < i.h && i.h / i.w < 3 ? "tall" : ""}">`).join("");
+      scroller.scrollTop = 0;
+      box.showModal();
+      scroller.focus();
+    }));
+  }
 
   /* ---------- videos ---------- */
   $$(".clip").forEach((f) => {

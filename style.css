@@ -142,10 +142,31 @@ mark { background: #fff3a6; color: #3a1230; padding: 0 .2em; }
 .reels:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
 .ph { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px; color: var(--plum); min-height: 0; }
 .ui .ph { aspect-ratio: 4 / 3.6; }
-.ui-work { margin-bottom: 40px; }
+.ui-works { display: grid; gap: 48px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); margin-bottom: 48px; }
 .ui-work img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .ui-work figcaption { font-size: 1rem; line-height: 1.35; margin-top: 12px; max-width: 70ch; }
 .ui-work strong { display: block; font-size: 1.1875rem; }
+.see { display: flex; width: fit-content; gap: 8px; margin-top: 14px; padding: 12px 20px; border: 2px solid var(--plum); border-radius: 999px; background: none; color: var(--plum); font: inherit; font-weight: 600; cursor: pointer; }
+.see:hover, .see:focus-visible { background: var(--plum); color: var(--peach); }
+/* The screens viewer */
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(27, 8, 23, .96); color: var(--peach); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: rgba(27, 8, 23, .7); }
+html:has(.viewer[open]) { overflow: hidden; }
+.v-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--pad); }
+.v-bar strong { font-size: 1.125rem; }
+.v-bar button { margin-left: 10px; padding: 10px 20px; border: 2px solid var(--gold); border-radius: 999px; background: none; color: var(--gold); font: inherit; font-weight: 600; cursor: pointer; }
+.v-bar button:hover, .v-bar button:focus-visible { background: var(--gold); color: var(--night); }
+.v-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; justify-items: center; align-content: start; gap: 32px; padding: 8px var(--pad) 48px; }
+.v-scroll:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.v-scroll img { display: block; width: 100%; max-width: 1200px; height: auto; border-radius: 6px; }
+.v-scroll img.tall { max-width: 390px; }
+@media (max-width: 500px) {
+  .v-bar { padding: 10px var(--pad); gap: 10px; }
+  .v-bar strong { font-size: 1rem; }
+  .v-bar span { flex: none; }
+  .v-bar button { margin-left: 6px; padding: 8px 14px; }
+}
 .ph svg { flex: 1; min-height: 0; width: 100%; fill: none; stroke: currentColor; stroke-width: 3; }
 .ph p { font-weight: 600; line-height: 1.25; }
 .ph small { font-weight: 400; font-size: 1rem; display: block; }

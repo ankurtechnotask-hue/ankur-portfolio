@@ -61,7 +61,19 @@ window.SITE = {
     uiTitle: "UI and UX design",
     uiText: "App and web screens, designed in Figma. More case studies are coming soon.",
     uiWork: [
-      { file: "ui/01.jpg", w: 2400, h: 1500, title: "JustTawk UAE website", text: "The home page for JustTawk's launch in the UAE, designed in Figma for laptop, tablet and phone." }
+      // alt: what the mockup shows. view: the screens shown when someone presses the button.
+      { file: "ui/01.jpg", w: 2400, h: 1500, title: "JustTawk UAE website", text: "The home page for JustTawk's launch in the UAE, designed in Figma for laptop, tablet and phone.",
+        alt: "JustTawk UAE website on a laptop, a tablet and a phone",
+        view: { label: "See the screens", images: [
+          { file: "ui/justtawk-desktop.jpg", w: 1440, h: 810, alt: "JustTawk UAE home page, desktop" },
+          { file: "ui/justtawk-tablet.jpg", w: 1440, h: 900, alt: "JustTawk UAE home page, tablet" },
+          { file: "ui/justtawk-mobile.jpg", w: 700, h: 1558, alt: "JustTawk UAE home page, phone" }
+        ] } },
+      { file: "ui/02.jpg", w: 2400, h: 1500, title: "Technotask logistics page", text: "An industry page for Technotask's logistics services, from the first screen to the FAQ, designed in Figma.",
+        alt: "Technotask logistics page on a laptop, with the full page beside it",
+        view: { label: "See the full page", images: [
+          { file: "ui/technotask-page.jpg", w: 1440, h: 7696, alt: "The full Technotask logistics page" }
+        ] } }
     ],
     ui: [
       "Mobile app",
