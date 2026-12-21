@@ -12,6 +12,7 @@ window.SITE = {
   role: "Lead graphic designer",
   place: "Bhopal, India",
   email: "ankurdeshmukh62@gmail.com",
+  phone: "+91 88392 74017",
   resume: "",
   links: [
     {

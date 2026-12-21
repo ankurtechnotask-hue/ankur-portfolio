@@ -176,6 +176,7 @@ figcaption { font-size: 1rem; line-height: 1.35; margin-top: 10px; }
 #contact { background: var(--night); color: var(--peach); border: clamp(8px, 1.1vw, 18px) solid var(--gold); display: flex; flex-direction: column; gap: 22px; padding: 44px calc(var(--pad) * .8) 0; overflow: hidden; touch-action: pan-y; }
 #contact h2 { color: var(--gold); font-size: clamp(3rem, 7.4vw, 8rem); }
 #contact .mail { font-size: clamp(1.125rem, 2vw, 2rem); font-weight: 600; overflow-wrap: anywhere; }
+#contact .mail + .mail { margin-top: 8px; }
 #contact ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 #contact li a { display: inline-block; padding: 10px 0; }
 #contact .who { width: min(92vw, 480px); align-self: center; flex: none; margin-top: 12px; }

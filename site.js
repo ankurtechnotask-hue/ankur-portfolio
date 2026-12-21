@@ -55,7 +55,7 @@
   $("#header").innerHTML = `<a class="name" href="index.html"${cur("home")}>${t(page === "home" ? S.role : S.name)}</a><nav aria-label="Main">${menu.join("")}<a href="#contact">Contact</a></nav>`;
   $("#contact").innerHTML = `
     <h2 class="rise">${t(S.contact.title)}</h2>
-    <div class="ask"><p>${t(S.contact.text)}</p><p class="mail"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p></div>
+    <div class="ask"><p>${t(S.contact.text)}</p><p class="mail"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>${S.phone ? `<p class="mail"><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ""))}">${esc(S.phone)}</a></p>` : ""}</div>
     <ul class="foot-links">${[...menu, ...S.links.filter((l) => l.url).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)].map((l) => `<li>${l}</li>`).join("")}</ul>
     ${who("ankur-print", "ankur")}`;
 
