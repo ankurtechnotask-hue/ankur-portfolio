@@ -285,6 +285,43 @@ window.SITE = {
       ]
     },
     {
+      slug: "triotech",
+      featured: true,
+      title: "Triotech",
+      summary: "Brand guidelines for a technology company, built around one folded ribbon.",
+      role: "Brand identity guidelines",
+      client: "Triotech",
+      year: "2026",
+      brief: "Triotech wanted people to recognise it at once, whether they were looking at an ID card, a slide, a website or a printed page. Its teams needed one set of rules they could follow without asking.",
+      did: "I designed the brand guidelines: 26 pages on the logo, colour, type, photography and icons. They also show the brand in use on ID cards, lanyards, stationery, slides, a website and social posts.",
+      design: "The symbol starts with the letter T. Three of them turn around one centre and close into a triangle, then become a ribbon with no beginning and no end. Its colour runs from cyan to pink. Enlarged until it leaves the page, the same ribbon becomes the background for cards, slides and screens.",
+      result: "",
+      link: "",
+      colors: {
+        bg: "#560ff3",
+        ink: "#ffffff"
+      },
+      images: [
+        { file: "triotech/01.jpg", w: 2000, h: 1414, text: "Guidelines cover" },
+        { file: "triotech/02.jpg", w: 1500, h: 1468, text: "Drawing the symbol" },
+        { file: "triotech/03.jpg", w: 1100, h: 1407, text: "From T to triangle" },
+        { file: "triotech/04.jpg", w: 2000, h: 1414, text: "First sketches" },
+        { file: "triotech/05.jpg", w: 2000, h: 1414, text: "The idea behind the logo" },
+        { file: "triotech/06.jpg", w: 2000, h: 1414, text: "Primary and stacked logo" },
+        { file: "triotech/07.jpg", w: 2000, h: 1414, text: "Symbol and app icon" },
+        { file: "triotech/08.jpg", w: 2000, h: 1414, text: "Colour versions" },
+        { file: "triotech/09.jpg", w: 2000, h: 1414, text: "Colour palette" },
+        { file: "triotech/10.jpg", w: 2000, h: 1414, text: "Gradient" },
+        { file: "triotech/11.jpg", w: 2000, h: 1414, text: "Typeface" },
+        { file: "triotech/12.jpg", w: 2000, h: 1414, text: "Ribbon and glow" },
+        { file: "triotech/13.jpg", w: 2000, h: 1414, text: "ID card" },
+        { file: "triotech/14.jpg", w: 2000, h: 424, text: "Lanyard" },
+        { file: "triotech/15.jpg", w: 2000, h: 1414, text: "Letterhead, business card and email signature" },
+        { file: "triotech/16.jpg", w: 2000, h: 1414, text: "Presentation slides" },
+        { file: "triotech/17.jpg", w: 2000, h: 1414, text: "Website, app icon and social post" }
+      ]
+    },
+    {
       slug: "jashn",
       featured: true,
       title: "Jashn",
